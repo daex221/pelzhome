@@ -7,6 +7,7 @@ const Home = lazy(() => import('./pages/Home'))
 const Apartments = lazy(() => import('./pages/Apartments'))
 const ApartmentDetail = lazy(() => import('./pages/ApartmentDetail'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Services = lazy(() => import('./pages/Services'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -29,6 +30,7 @@ export default function App() {
               <Route path="/apartments" element={<Apartments />} />
               <Route path="/apartments/:id" element={<ApartmentDetail />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/services" element={<Services />} />
             </Routes>
           </Suspense>
         </main>

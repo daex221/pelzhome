@@ -26,7 +26,7 @@ export const apartments = [
       { icon: 'Lock', label: '24/7 Security' },
     ],
     images: [
-      'https://picsum.photos/seed/apt1-hero/1200/700',
+      '/apt-1.jpg',
       'https://picsum.photos/seed/apt1-room/800/600',
       'https://picsum.photos/seed/apt1-kitchen/800/600',
       'https://picsum.photos/seed/apt1-bath/800/600',
@@ -67,7 +67,7 @@ export const apartments = [
       { icon: 'Lock', label: '24/7 Security' },
     ],
     images: [
-      'https://picsum.photos/seed/apt2-hero/1200/700',
+      '/apt-2.jpg',
       'https://picsum.photos/seed/apt2-room/800/600',
       'https://picsum.photos/seed/apt2-desk/800/600',
       'https://picsum.photos/seed/apt2-bath/800/600',
@@ -109,7 +109,7 @@ export const apartments = [
       { icon: 'Lock', label: 'Armed Security' },
     ],
     images: [
-      'https://picsum.photos/seed/apt3-hero/1200/700',
+      '/apt-3.jpg',
       'https://picsum.photos/seed/apt3-living/800/600',
       'https://picsum.photos/seed/apt3-terrace/800/600',
       'https://picsum.photos/seed/apt3-bedroom/800/600',
@@ -151,7 +151,7 @@ export const apartments = [
       { icon: 'Lock', label: '24/7 Security' },
     ],
     images: [
-      'https://picsum.photos/seed/apt4-hero/1200/700',
+      '/apt-4.jpg',
       'https://picsum.photos/seed/apt4-garden/800/600',
       'https://picsum.photos/seed/apt4-living/800/600',
       'https://picsum.photos/seed/apt4-bed/800/600',
@@ -192,7 +192,7 @@ export const apartments = [
       { icon: 'Lock', label: '24/7 Security' },
     ],
     images: [
-      'https://picsum.photos/seed/apt5-hero/1200/700',
+      '/apt-5.jpg',
       'https://picsum.photos/seed/apt5-balcony/800/600',
       'https://picsum.photos/seed/apt5-living/800/600',
       'https://picsum.photos/seed/apt5-bedroom/800/600',
@@ -234,7 +234,7 @@ export const apartments = [
       { icon: 'Lock', label: '24/7 Security' },
     ],
     images: [
-      'https://picsum.photos/seed/apt6-hero/1200/700',
+      '/apt-6.jpg',
       'https://picsum.photos/seed/apt6-living/800/600',
       'https://picsum.photos/seed/apt6-kitchen/800/600',
       'https://picsum.photos/seed/apt6-bedroom/800/600',

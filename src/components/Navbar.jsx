@@ -7,6 +7,7 @@ import { House, List, X, Phone } from '@phosphor-icons/react'
 const links = [
   { to: '/', label: 'Home' },
   { to: '/apartments', label: 'Apartments' },
+  { to: '/services', label: 'Services' },
   { to: '/contact', label: 'Contact' },
 ]
 

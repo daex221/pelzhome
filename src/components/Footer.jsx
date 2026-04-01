@@ -6,6 +6,7 @@ const quickLinks = [
   { to: '/apartments', label: 'Apartments' },
   { to: '/apartments?type=short', label: 'Short Stay' },
   { to: '/apartments?type=long', label: 'Long Stay' },
+  { to: '/services', label: 'Car & Boat Hire' },
   { to: '/contact', label: 'Contact Us' },
 ]
 

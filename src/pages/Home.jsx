@@ -405,6 +405,7 @@ export default function Home() {
               muted
               loop
               playsInline
+              preload="metadata"
               className="w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-105"
             >
               <source src="/pelz2.mp4" type="video/mp4" />
