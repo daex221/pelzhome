@@ -412,7 +412,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6">
               <span className="bg-orange text-white font-body font-medium text-xs px-3 py-1.5 rounded-full">
-                Living & Dining
+                Bedroom & Suite
               </span>
             </div>
           </motion.div>
@@ -437,7 +437,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6">
               <span className="bg-white/20 backdrop-blur-sm text-white font-body font-medium text-xs px-3 py-1.5 rounded-full border border-white/20">
-                Bedroom & Suite
+                Living & Dining
               </span>
             </div>
           </motion.div>
