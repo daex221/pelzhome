@@ -1,5 +1,5 @@
 'use client'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -70,6 +70,18 @@ export default function Home() {
   const [checkOut, setCheckOut] = useState('')
   const [guests, setGuests] = useState(2)
 
+  const heroVideoRef = useRef(null)
+  const video2Ref = useRef(null)
+
+  useEffect(() => {
+    [heroVideoRef, video2Ref].forEach((ref) => {
+      if (ref.current) {
+        ref.current.muted = true
+        ref.current.play().catch(() => {})
+      }
+    })
+  }, [])
+
   const handleSearch = (e) => {
     e.preventDefault()
     const params = new URLSearchParams()
@@ -92,6 +104,7 @@ export default function Home() {
             muted
             loop
             playsInline
+            ref={heroVideoRef}
             className="w-full h-full object-cover"
           >
             <source src="/pelzhome.mp4" type="video/mp4" />
@@ -390,59 +403,31 @@ export default function Home() {
           </motion.div>
         </div>
 
-        {/* Two-panel video grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          {/* Video 1 */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden group h-[50vh] md:h-[70vh]"
+        {/* Full-width video */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="relative overflow-hidden group h-[60vh] md:h-[75vh]"
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            ref={video2Ref}
+            className="w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-105"
           >
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-105"
-            >
-              <source src="/pelz2.mp4" type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent" />
-            <div className="absolute bottom-6 left-6">
-              <span className="bg-orange text-white font-body font-medium text-xs px-3 py-1.5 rounded-full">
-                Bedroom & Suite
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Video 2 */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden group h-[50vh] md:h-[70vh]"
-          >
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-105"
-            >
-              <source src="/pelz3.mp4" type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent" />
-            <div className="absolute bottom-6 left-6">
-              <span className="bg-white/20 backdrop-blur-sm text-white font-body font-medium text-xs px-3 py-1.5 rounded-full border border-white/20">
-                Living & Dining
-              </span>
-            </div>
-          </motion.div>
-        </div>
+            <source src="/pelz2.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent" />
+          <div className="absolute bottom-6 left-6">
+            <span className="bg-orange text-white font-body font-medium text-xs px-3 py-1.5 rounded-full">
+              Bedroom & Suite
+            </span>
+          </div>
+        </motion.div>
 
         {/* CTA row */}
         <div className="text-center py-12">
