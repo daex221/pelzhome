@@ -100,32 +100,46 @@ export default function ApartmentDetail() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* Hero image */}
+              {/* Hero — video or image */}
               <div className="rounded-2xl overflow-hidden h-72 md:h-96 bg-gray-100 mb-3">
-                <img
-                  key={activeImage}
-                  src={apt.images[activeImage]}
-                  alt={`${apt.name} view ${activeImage + 1}`}
-                  className="w-full h-full object-cover"
-                />
+                {apt.video && apt.images.length === 0 ? (
+                  <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-full object-cover"
+                  >
+                    <source src={apt.video} type="video/mp4" />
+                  </video>
+                ) : (
+                  <img
+                    key={activeImage}
+                    src={apt.images[activeImage]}
+                    alt={`${apt.name} view ${activeImage + 1}`}
+                    className="w-full h-full object-cover kenburns"
+                  />
+                )}
               </div>
 
-              {/* Thumbnails */}
-              <div className="grid grid-cols-4 gap-2">
-                {apt.images.slice(1, 5).map((img, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActiveImage(i + 1)}
-                    className={`rounded-xl overflow-hidden h-20 transition-all duration-200 ${
-                      activeImage === i + 1
-                        ? 'ring-2 ring-orange'
-                        : 'opacity-70 hover:opacity-100'
-                    }`}
-                  >
-                    <img src={img} alt={`Thumbnail ${i + 1}`} className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
+              {/* Thumbnails (only for photo listings) */}
+              {apt.images.length > 1 && (
+                <div className="grid grid-cols-4 gap-2">
+                  {apt.images.slice(1, 5).map((img, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActiveImage(i + 1)}
+                      className={`rounded-xl overflow-hidden h-20 transition-all duration-200 ${
+                        activeImage === i + 1
+                          ? 'ring-2 ring-orange'
+                          : 'opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={img} alt={`Thumbnail ${i + 1}`} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </motion.div>
 
             {/* Header info */}
@@ -139,12 +153,12 @@ export default function ApartmentDetail() {
                   <div className="flex items-center gap-2 mb-2">
                     <span
                       className={`font-body text-xs font-medium px-3 py-1 rounded-full ${
-                        apt.type === 'short'
-                          ? 'bg-orange/10 text-orange'
-                          : 'bg-charcoal/10 text-charcoal'
+                        apt.type === 'long'
+                          ? 'bg-charcoal/10 text-charcoal'
+                          : 'bg-orange/10 text-orange'
                       }`}
                     >
-                      {apt.type === 'short' ? 'Short Stay' : 'Long Stay'}
+                      {apt.type === 'both' ? 'Short & Long Stay' : apt.type === 'short' ? 'Short Stay' : 'Long Stay'}
                     </span>
                     {apt.tag && (
                       <span className="bg-orange text-white font-body text-xs font-medium px-3 py-1 rounded-full">

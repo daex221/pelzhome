@@ -25,7 +25,7 @@ export default function Apartments() {
   const filtered = useMemo(() => {
     const pr = priceRanges[priceRange]
     return apartments.filter((apt) => {
-      if (stayType !== 'all' && apt.type !== stayType) return false
+      if (stayType !== 'all' && apt.type !== stayType && apt.type !== 'both') return false
       if (bedrooms !== 'all' && apt.bedrooms !== Number(bedrooms)) return false
       if (apt.price < pr.min || apt.price > pr.max) return false
       return true

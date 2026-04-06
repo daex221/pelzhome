@@ -24,12 +24,24 @@ export default function ApartmentCard({ apt, featured = false, index = 0 }) {
           featured ? 'md:w-1/2 h-56 md:h-auto' : 'h-56'
         }`}
       >
-        <img
-          src={apt.images[0]}
-          alt={apt.name}
-          className="w-full h-full object-cover transition-transform duration-500 ease-spring group-hover:scale-105"
-          loading="lazy"
-        />
+        {apt.images[0] ? (
+          <img
+            src={apt.images[0]}
+            alt={apt.name}
+            className="w-full h-full object-cover kenburns"
+            loading="lazy"
+          />
+        ) : apt.video ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover kenburns"
+          >
+            <source src={apt.video} type="video/mp4" />
+          </video>
+        ) : null}
         {/* Tag */}
         {apt.tag && (
           <div className="absolute top-4 left-4">
@@ -42,12 +54,14 @@ export default function ApartmentCard({ apt, featured = false, index = 0 }) {
         <div className="absolute top-4 right-4">
           <span
             className={`font-body font-medium text-xs px-3 py-1.5 rounded-full backdrop-blur-sm ${
-              apt.type === 'short'
+              apt.type === 'both'
+                ? 'bg-white/90 text-orange'
+                : apt.type === 'short'
                 ? 'bg-white/90 text-orange'
                 : 'bg-charcoal/70 text-white'
             }`}
           >
-            {apt.type === 'short' ? 'Short Stay' : 'Long Stay'}
+            {apt.type === 'both' ? 'Short & Long Stay' : apt.type === 'short' ? 'Short Stay' : 'Long Stay'}
           </span>
         </div>
         {/* Overlay gradient */}
