@@ -70,16 +70,13 @@ export default function Home() {
   const [checkOut, setCheckOut] = useState('')
   const [guests, setGuests] = useState(2)
 
-  const heroVideoRef = useRef(null)
   const video2Ref = useRef(null)
 
   useEffect(() => {
-    [heroVideoRef, video2Ref].forEach((ref) => {
-      if (ref.current) {
-        ref.current.muted = true
-        ref.current.play().catch(() => {})
-      }
-    })
+    if (video2Ref.current) {
+      video2Ref.current.muted = true
+      video2Ref.current.play().catch(() => {})
+    }
   }, [])
 
   const handleSearch = (e) => {
@@ -97,18 +94,13 @@ export default function Home() {
     <div>
       {/* ── HERO ────────────────────────────────── */}
       <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
-        {/* Background video */}
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            ref={heroVideoRef}
-            className="w-full h-full object-cover"
-          >
-            <source src="/pelzhome.mp4" type="video/mp4" />
-          </video>
+        {/* Background image with Ken Burns */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <img
+            src="/apt1-bedroom.jpg"
+            alt="PelzHome luxury apartment"
+            className="w-full h-full object-cover kenburns"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-charcoal-dark/92 via-charcoal-dark/70 to-charcoal/20" />
         </div>
 
