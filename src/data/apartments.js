@@ -93,16 +93,16 @@ export const apartments = [
     location: 'Lekki Phase 1',
     type: 'both',
     bedrooms: 1,
-    bathrooms: 2,
+    bathrooms: 1,
     guests: 2,
     price: 80000,
     rating: 4.9,
     reviews: 28,
     tag: 'Premium',
     description:
-      'A premium studio in Lekki Phase 1 with a spacious sitting room, modern kitchen, and two bathrooms. Bright, airy, and finished to a high standard — ideal for guests who want space and style.',
+      'A premium studio in Lekki Phase 1 with a spacious sitting room, modern kitchen, and a sleek bathroom. Bright, airy, and finished to a high standard — ideal for guests who want space and style.',
     longDescription:
-      'This studio stands out with its generous layout — a full sitting room, a well-equipped kitchen, and two modern bathrooms give you room to breathe. Natural light fills the space throughout the day. The bedroom is comfortably furnished with quality linens, and the overall finish is clean and contemporary. Located in a secure compound in Lekki Phase 1 with 24/7 security and generator backup.',
+      'This studio stands out with its generous layout — a full sitting room, a well-equipped kitchen, and a modern bathroom give you room to breathe. Natural light fills the space throughout the day. The bedroom is comfortably furnished with quality linens, and the overall finish is clean and contemporary. Located in a secure compound in Lekki Phase 1 with 24/7 security and generator backup.',
     amenities: [
       { icon: 'WifiHigh', label: 'High-Speed WiFi' },
       { icon: 'AirConditioner', label: 'Split-Unit AC' },
