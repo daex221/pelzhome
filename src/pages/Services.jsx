@@ -168,16 +168,10 @@ export default function Services() {
               className="relative rounded-3xl overflow-hidden h-[480px] shadow-card-hover order-1 lg:order-2"
             >
               <img
-                src="https://picsum.photos/seed/lagos-lagoon-boat/900/700"
+                src="/luxury-yacht.jpg"
                 alt="Private boat charter on Lagos Lagoon"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/60 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6">
-                <span className="bg-sky-600 text-white font-body font-medium text-sm px-4 py-2 rounded-full">
-                  Lagos Lagoon
-                </span>
-              </div>
             </motion.div>
           </div>
         </div>
