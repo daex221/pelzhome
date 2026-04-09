@@ -52,7 +52,7 @@ export default function ApartmentDetail() {
   }, [checkIn, checkOut])
 
   const total = nights * (apt?.price ?? 0)
-  const serviceFee = Math.round(total * 0.05)
+  const cautionFee = apt?.cautionFee ?? 0
 
   if (!apt) {
     return (
@@ -68,8 +68,8 @@ export default function ApartmentDetail() {
   }
 
   const handleReserve = () => {
-    const msg = `Hi PelzHome! I'd like to book *${apt.name}* (${apt.location})\n\nCheck-in: ${checkIn || 'TBD'}\nCheck-out: ${checkOut || 'TBD'}\nGuests: ${guests}\n\nTotal: ₦${(total + serviceFee).toLocaleString()}\n\nPlease confirm availability.`
-    const url = `https://wa.me/2348000000000?text=${encodeURIComponent(msg)}`
+    const msg = `Hi PelzHome! I'd like to book *${apt.name}* (${apt.location})\n\nCheck-in: ${checkIn || 'TBD'}\nCheck-out: ${checkOut || 'TBD'}\nGuests: ${guests}\n\nTotal: ₦${(total + cautionFee).toLocaleString()}\n\nPlease confirm availability.`
+    const url = `https://wa.me/2347069097775?text=${encodeURIComponent(msg)}`
     window.open(url, '_blank')
   }
 
@@ -348,14 +348,16 @@ export default function ApartmentDetail() {
                     </span>
                     <span className="font-body text-sm text-charcoal">₦{total.toLocaleString()}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="font-body text-sm text-charcoal-light">Service fee (5%)</span>
-                    <span className="font-body text-sm text-charcoal">₦{serviceFee.toLocaleString()}</span>
-                  </div>
+                  {cautionFee > 0 && (
+                    <div className="flex justify-between">
+                      <span className="font-body text-sm text-charcoal-light">Caution fee (refundable)</span>
+                      <span className="font-body text-sm text-charcoal">₦{cautionFee.toLocaleString()}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between pt-2.5 border-t border-gray-100">
                     <span className="font-body font-semibold text-sm text-charcoal">Total</span>
                     <span className="font-body font-bold text-base text-charcoal">
-                      ₦{(total + serviceFee).toLocaleString()}
+                      ₦{(total + cautionFee).toLocaleString()}
                     </span>
                   </div>
                 </motion.div>
@@ -371,7 +373,7 @@ export default function ApartmentDetail() {
               </button>
 
               <a
-                href={`https://wa.me/2348000000000?text=${encodeURIComponent(`Hi! I'm interested in ${apt.name} in ${apt.location}.`)}`}
+                href={`https://wa.me/2347069097775?text=${encodeURIComponent(`Hi! I'm interested in ${apt.name} in ${apt.location}.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white font-body font-medium py-3.5 rounded-xl transition-spring hover:bg-[#1fbd5b] active:scale-[0.98]"

@@ -42,6 +42,7 @@ export const apartments = [
       'Pets considered on request',
       'Quiet hours 10 PM – 7 AM',
     ],
+    cautionFee: 50000,
     mapEmbed: 'Lekki Phase 1, Lagos, Nigeria',
   },
   {
@@ -83,6 +84,7 @@ export const apartments = [
       'No pets',
       'Quiet hours 10 PM – 7 AM',
     ],
+    cautionFee: 50000,
     mapEmbed: 'Lekki Phase 1, Lagos, Nigeria',
   },
   {
@@ -128,6 +130,7 @@ export const apartments = [
       'Pets considered on request',
       'Quiet hours 10 PM – 7 AM',
     ],
+    cautionFee: 50000,
     mapEmbed: 'Lekki Phase 1, Lagos, Nigeria',
   },
   {
@@ -175,6 +178,7 @@ export const apartments = [
       'Pets considered on request',
       'Quiet hours 10 PM – 7 AM',
     ],
+    cautionFee: 80000,
     mapEmbed: 'Ikate, Lekki, Lagos, Nigeria',
   },
   {
@@ -218,6 +222,7 @@ export const apartments = [
       'No pets',
       'Quiet hours 10 PM – 7 AM',
     ],
+    cautionFee: 80000,
     mapEmbed: 'Ikate, Lekki, Lagos, Nigeria',
   },
   {
@@ -256,6 +261,7 @@ export const apartments = [
       'Pets considered on request',
       'Quiet hours 10 PM – 7 AM',
     ],
+    cautionFee: 100000,
     mapEmbed: 'Ikate, Lekki, Lagos, Nigeria',
   },
 ]
