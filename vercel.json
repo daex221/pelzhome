@@ -1,18 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/(.*)",
-      "destination": "https://www.pelzhome.com/$1",
-      "has": [{ "type": "host", "value": "pelzhome.com" }],
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "destination": "https://pelzhome.com/$1",
-      "has": [{ "type": "host", "value": "www.pelzhome.com" }],
-      "permanent": true
-    }
-  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
